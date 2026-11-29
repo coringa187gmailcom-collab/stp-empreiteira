@@ -65,6 +65,7 @@ else:
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, "papeleira"), exist_ok=True)
 os.makedirs(os.path.join(UPLOAD_FOLDER, "pias"), exist_ok=True)
+os.makedirs(os.path.join(UPLOAD_FOLDER, "piso"), exist_ok=True)
 VIDEOS_FILE = os.path.join(UPLOAD_FOLDER, "videos.json")
 if not os.path.exists(VIDEOS_FILE):
     with open(VIDEOS_FILE, "w") as f:
@@ -84,16 +85,16 @@ def save_videos(videos):
 CATEGORIES_FILE = os.path.join(UPLOAD_FOLDER, "categories.json")
 if not os.path.exists(CATEGORIES_FILE):
     with open(CATEGORIES_FILE, "w") as f:
-        json.dump(["papeleira", "pias", "nicho"], f)
+        json.dump(["papeleira", "pias", "nicho", "piso"], f)
 
 def load_categories():
     try:
         with open(CATEGORIES_FILE) as f:
             cats = json.load(f)
     except:
-        cats = ["papeleira", "pias", "nicho"]
+        cats = ["papeleira", "pias", "nicho", "piso"]
     # Garantir que nicho sempre exista
-    for required in ["papeleira", "pias", "nicho"]:
+    for required in ["papeleira", "pias", "nicho", "piso"]:
         if required not in cats:
             cats.append(required)
     return cats
