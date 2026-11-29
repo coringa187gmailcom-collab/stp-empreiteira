@@ -89,9 +89,9 @@
         <div class="nicho">
           <h3>{{ p.nome }}</h3>
           {% if p.descricao %}<p style="color:#64748b;font-size:0.9rem;margin-top:-8px;margin-bottom:12px">{{ p.descricao }}</p>{% endif %}
-          <div class="gallery">
+          <div class="gallery" id="galeria-{{ p.slug }}">
             {% for foto in p.fotos %}
-            <div class="gallery-item">
+            <div class="gallery-item {% if loop.index > 5 %}extra-foto{% endif %}" style="{% if loop.index > 5 %}display:none{% endif %}">
               <img src="{{ foto.url }}" alt="{{ p.nome }}">
               {% if foto.preco %}
               <div class="overlay">
@@ -105,6 +105,9 @@
             </div>
             {% endfor %}
           </div>
+          {% if p.fotos|length > 5 %}
+          <button class="btn" onclick="document.querySelectorAll('#galeria-{{ p.slug }} .extra-foto').forEach(el => el.style.display='block'); this.style.display='none'" style="margin-top:12px;background:#0f172a">Ver mais fotos</button>
+          {% endif %}
         </div>
         {% endfor %}
       </div>
