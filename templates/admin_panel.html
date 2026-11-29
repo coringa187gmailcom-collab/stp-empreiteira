@@ -135,9 +135,9 @@
         <input type="hidden" name="categoria" value="{{ p.slug }}">
         <label>Enviar fotos de {{ p.nome }}</label><br>
         <div class="drop-zone" onclick="this.nextElementSibling.click()">
-          Arraste as fotos aqui ou clique para escolher<br><small>Pode enviar várias de uma vez</small>
+          Arraste várias fotos aqui ou clique para escolher<br><small>Selecione quantas quiser de uma vez</small>
         </div>
-        <input type="file" name="fotos" accept="image/*" multiple required style="display:none">
+        <input type="file" name="fotos" accept="image/*" multiple required style="margin:8px 0">
         <button type="submit">Enviar</button>
       </form>
       {% if p.slug not in ('papeleira', 'pias') %}
