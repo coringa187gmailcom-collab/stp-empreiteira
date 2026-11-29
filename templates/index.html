@@ -87,6 +87,7 @@
         {% for p in produtos %}
         <div class="nicho">
           <h3>{{ p.nome }}</h3>
+          {% if p.descricao %}<p style="color:#64748b;font-size:0.9rem;margin-top:-8px;margin-bottom:12px">{{ p.descricao }}</p>{% endif %}
           <div class="gallery">
             {% for foto in p.fotos %}
             <div class="gallery-item">

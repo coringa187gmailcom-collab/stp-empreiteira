@@ -99,6 +99,23 @@ def load_categories():
             cats.append(required)
     return cats
 
+
+DESCRIPTIONS_FILE = os.path.join(UPLOAD_FOLDER, "descriptions.json")
+if not os.path.exists(DESCRIPTIONS_FILE):
+    with open(DESCRIPTIONS_FILE, "w") as f:
+        json.dump({}, f)
+
+def load_descriptions():
+    try:
+        with open(DESCRIPTIONS_FILE) as f:
+            return json.load(f)
+    except:
+        return {}
+
+def save_descriptions(descs):
+    with open(DESCRIPTIONS_FILE, "w") as f:
+        json.dump(descs, f)
+
 def save_categories(cats):
     with open(CATEGORIES_FILE, "w") as f:
         json.dump(cats, f)
@@ -200,9 +217,11 @@ def index():
     produtos = []
     for cat in categories:
         fotos = get_photos(cat)
+        descs = load_descriptions()
         produtos.append({
             "nome": cat.replace("_", " ").title(),
             "slug": cat,
+            "descricao": descs.get(cat, ""),
             "fotos": fotos,
             "preco": prices.get(cat, "")
         })
@@ -234,9 +253,11 @@ def admin_panel():
     for cat in categories:
         folder = os.path.join(UPLOAD_FOLDER, cat)
         fotos = os.listdir(folder) if os.path.exists(folder) else []
+        descs = load_descriptions()
         produtos.append({
             "nome": cat.replace("_", " ").title(),
             "slug": cat,
+            "descricao": descs.get(cat, ""),
             "fotos": fotos,
             "preco": prices.get(cat, "")
         })
@@ -333,12 +354,17 @@ def admin_create_category():
     if not is_admin():
         return redirect(url_for("admin_login"))
     nome = request.form.get("nome", "").strip()
+    descricao = request.form.get("descricao", "").strip()[:120]
     if nome:
         slug = nome.lower().replace(" ", "_")[:40]
         cats = load_categories()
         if slug not in cats:
             cats.append(slug)
             save_categories(cats)
+            descs = load_descriptions()
+            if descricao:
+                descs[slug] = descricao
+                save_descriptions(descs)
             os.makedirs(os.path.join(UPLOAD_FOLDER, slug), exist_ok=True)
             flash(f"Card '{nome}' criado.", "ok")
         else:
