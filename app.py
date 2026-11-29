@@ -314,11 +314,20 @@ def admin_video_add():
         return redirect(url_for("admin_login"))
     titulo = request.form.get("titulo", "").strip()[:80]
     url = request.form.get("url", "").strip()
-    if titulo and url:
-        videos = load_videos()
-        videos.append({"titulo": titulo, "url": url})
-        save_videos(videos)
-        flash("Vídeo adicionado.", "ok")
+    arquivo = request.files.get("arquivo")
+    videos = load_videos()
+    if titulo:
+        if arquivo and arquivo.filename:
+            folder = os.path.join(UPLOAD_FOLDER, "videos")
+            os.makedirs(folder, exist_ok=True)
+            name = secure_filename(arquivo.filename)
+            path = os.path.join(folder, name)
+            arquivo.save(path)
+            url = f"/static/uploads/videos/{name}"
+        if url:
+            videos.append({"titulo": titulo, "url": url})
+            save_videos(videos)
+            flash("Vídeo adicionado.", "ok")
     return redirect(url_for("admin_panel"))
 
 @app.route("/gestao-stp/video/delete/<int:idx>", methods=["POST"])

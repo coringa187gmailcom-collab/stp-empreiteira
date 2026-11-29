@@ -167,11 +167,15 @@
 
 <h2>VÍDEOS</h2>
     <div class="upload-box">
-      <form method="post" action="/gestao-stp/video" >
+      <form method="post" action="/gestao-stp/video" enctype="multipart/form-data">
         <label>Título do vídeo</label><br>
         <input type="text" name="titulo" placeholder="Ex: Tour da Obra" required style="width:100%;padding:8px;margin:8px 0;border:1px solid #cbd5e1;border-radius:6px"><br>
-        <label>Link do YouTube (ou arquivo)</label><br>
-        <input type="url" name="url" placeholder="https://youtube.com/watch?v=..." required style="width:100%;padding:8px;margin:8px 0;border:1px solid #cbd5e1;border-radius:6px"><br>
+        <label>Arraste o vídeo ou cole o link do YouTube</label><br>
+        <div class="drop-zone" onclick="this.nextElementSibling.click()">
+          Arraste o vídeo aqui ou clique para escolher<br><small>Ou cole o link abaixo</small>
+        </div>
+        <input type="file" name="arquivo" accept="video/*" style="display:none">
+        <input type="text" name="url" placeholder="https://youtube.com/watch?v=..." style="width:100%;padding:8px;margin:8px 0;border:1px solid #cbd5e1;border-radius:6px"><br>
         <button type="submit">Adicionar vídeo</button>
       </form>
     </div>
