@@ -417,6 +417,31 @@ def admin_create_work():
             flash("Nenhuma foto válida enviada.", "erro")
     return redirect(url_for("admin_panel"))
 
+
+@app.route("/gestao-stp/obra/replace/<int:idx>", methods=["POST"])
+def admin_replace_work(idx):
+    if not is_admin():
+        return redirect(url_for("admin_login"))
+    works = load_works()
+    if 0 <= idx < len(works):
+        f = request.files.get("foto")
+        if f and f.filename and allowed(f.filename):
+            folder = os.path.join(UPLOAD_FOLDER, "obras")
+            os.makedirs(folder, exist_ok=True)
+            name = secure_filename(f.filename)
+            base, ext = os.path.splitext(name)
+            i = 1
+            while os.path.exists(os.path.join(folder, name)):
+                name = f"{base}_{i}{ext}"
+                i += 1
+            path = os.path.join(folder, name)
+            f.save(path)
+            optimize_image(path)
+            works[idx]["imagem"] = f"/static/uploads/obras/{name}"
+            save_works(works)
+            flash("Foto atualizada.", "ok")
+    return redirect(url_for("admin_panel"))
+
 @app.route("/gestao-stp/obra/edit/<int:idx>", methods=["POST"])
 def admin_edit_work(idx):
     if not is_admin():
