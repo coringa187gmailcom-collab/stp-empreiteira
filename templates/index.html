@@ -84,10 +84,11 @@
             {% for foto in p.fotos %}
             <div class="gallery-item">
               <img src="{{ foto.url }}" alt="{{ p.nome }}">
+              {% if foto.preco %}
               <div class="overlay">
-                {{ p.nome }}
-                {% if foto.preco %}<br><span class="preco">R$ {{ foto.preco }}</span>{% endif %}
+                <span class="preco">R$ {{ foto.preco }}</span>
               </div>
+              {% endif %}
             </div>
             {% else %}
             <div class="gallery-item placeholder">
