@@ -256,19 +256,20 @@ def admin_upload():
         return redirect(url_for("admin_panel"))
     files = request.files.getlist("fotos")
     saved = 0
-    folder = os.path.join(app.static_folder, "uploads", categoria)
+    folder = os.path.join(UPLOAD_FOLDER, categoria)
     os.makedirs(folder, exist_ok=True)
     for f in files:
         if f and f.filename and allowed(f.filename):
             name = secure_filename(f.filename)
-            # avoid overwrite
             base, ext = os.path.splitext(name)
             final = name
             i = 1
             while os.path.exists(os.path.join(folder, final)):
                 final = f"{base}_{i}{ext}"
                 i += 1
-            f.save(os.path.join(folder, final))
+            path = os.path.join(folder, final)
+            f.save(path)
+            optimize_image(path)
             saved += 1
     flash(f"{saved} foto(s) enviada(s) para {categoria}.", "ok")
     return redirect(url_for("admin_panel"))
@@ -279,7 +280,7 @@ def admin_delete(categoria, filename):
         return redirect(url_for("admin_login"))
     if categoria not in load_categories():
         return redirect(url_for("admin_panel"))
-    path = os.path.join(app.static_folder, "uploads", categoria, secure_filename(filename))
+    path = os.path.join(UPLOAD_FOLDER, categoria, secure_filename(filename))
     if os.path.exists(path):
         os.remove(path)
         flash("Foto removida.", "ok")
