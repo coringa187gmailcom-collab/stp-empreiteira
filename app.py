@@ -105,6 +105,23 @@ if not os.path.exists(DESCRIPTIONS_FILE):
     with open(DESCRIPTIONS_FILE, "w") as f:
         json.dump({}, f)
 
+
+TITLES_FILE = os.path.join(UPLOAD_FOLDER, "titles.json")
+if not os.path.exists(TITLES_FILE):
+    with open(TITLES_FILE, "w") as f:
+        json.dump({}, f)
+
+def load_titles():
+    try:
+        with open(TITLES_FILE) as f:
+            return json.load(f)
+    except:
+        return {}
+
+def save_titles(titles):
+    with open(TITLES_FILE, "w") as f:
+        json.dump(titles, f)
+
 def load_descriptions():
     try:
         with open(DESCRIPTIONS_FILE) as f:
@@ -218,8 +235,9 @@ def index():
     for cat in categories:
         fotos = get_photos(cat)
         descs = load_descriptions()
+        titles = load_titles()
         produtos.append({
-            "nome": cat.replace("_", " ").title(),
+            "nome": titles.get(cat, cat.replace("_", " ").title()),
             "slug": cat,
             "descricao": descs.get(cat, ""),
             "fotos": fotos,
@@ -254,8 +272,9 @@ def admin_panel():
         folder = os.path.join(UPLOAD_FOLDER, cat)
         fotos = os.listdir(folder) if os.path.exists(folder) else []
         descs = load_descriptions()
+        titles = load_titles()
         produtos.append({
-            "nome": cat.replace("_", " ").title(),
+            "nome": titles.get(cat, cat.replace("_", " ").title()),
             "slug": cat,
             "descricao": descs.get(cat, ""),
             "fotos": fotos,
@@ -378,6 +397,24 @@ def admin_create_category():
             flash(f"Card '{nome}' criado.", "ok")
         else:
             flash("Já existe um card com esse nome.", "erro")
+    return redirect(url_for("admin_panel"))
+
+
+@app.route("/gestao-stp/categoria/titulo/<slug>", methods=["POST"])
+def admin_edit_category_title(slug):
+    if not is_admin():
+        return redirect(url_for("admin_login"))
+    novo = request.form.get("titulo", "").strip()[:60]
+    descricao = request.form.get("descricao", "").strip()[:120]
+    if slug in load_categories():
+        if novo:
+            titles = load_titles()
+            titles[slug] = novo
+            save_titles(titles)
+        descs = load_descriptions()
+        descs[slug] = descricao
+        save_descriptions(descs)
+        flash("Título e descrição atualizados.", "ok")
     return redirect(url_for("admin_panel"))
 
 @app.route("/gestao-stp/categoria/delete/<slug>", methods=["POST"])

@@ -130,6 +130,11 @@
 
     {% for p in produtos %}
     <h2>{{ p.nome }}</h2>
+    <form method="post" action="/gestao-stp/categoria/titulo/{{ p.slug }}" style="margin-bottom:12px">
+      <input type="text" name="titulo" value="{{ p.nome }}" placeholder="Título" style="width:45%;padding:8px;border:1px solid #cbd5e1;border-radius:6px;margin-right:8px">
+      <input type="text" name="descricao" value="{{ p.descricao or '' }}" placeholder="Descrição pequena" style="width:40%;padding:8px;border:1px solid #cbd5e1;border-radius:6px">
+      <button type="submit" style="background:#0f172a;padding:8px 14px;margin-left:8px">Salvar</button>
+    </form>
     <div class="upload-box">
       <form method="post" action="/gestao-stp/upload" enctype="multipart/form-data">
         <input type="hidden" name="categoria" value="{{ p.slug }}">
