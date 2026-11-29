@@ -21,7 +21,7 @@
       <nav>
         <a href="#inicio">Início</a>
         <a href="#servicos">Serviços</a>
-        <a href="#fotos">Obras Realizadas</a>
+        
         <a href="#produtos">Produtos</a>
         
         <a href="#plano">Plano Manutenção</a>
@@ -68,24 +68,7 @@
     </div>
   </section>
 
-  <section id="fotos" class="section bg-light">
-    <div class="container">
-      <h2>Serviços Já Executados</h2>
-      <p class="subtitle">Confira algumas de nossas obras realizadas</p>
-      <div class="gallery">
-        {% for w in works %}
-        <div class="gallery-item">
-          <img src="{{ w.imagem }}" alt="{{ w.titulo }}">
-          <div class="overlay">{{ w.titulo }}</div>
-        </div>
-        {% else %}
-        <div class="gallery-item placeholder">
-          <div class="overlay">Obras em breve</div>
-        </div>
-        {% endfor %}
-      </div>
-    </div>
-  </section>
+  
 
 <section id="produtos" class="section">
     <div class="container">
